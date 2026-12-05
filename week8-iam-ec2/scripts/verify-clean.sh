@@ -1,0 +1,8 @@
+echo "Lab instances not terminated: $(aws ec2 describe-instances --filters Name=tag:Name,Values=w8lab-instance,w8lab-asg-instance Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'length(Reservations[].Instances[])' --output text)"
+echo "Auto Scaling groups: $(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names w8lab-asg --query 'length(AutoScalingGroups)' --output text)"
+echo "Launch templates: $(aws ec2 describe-launch-templates --filters Name=launch-template-name,Values=w8lab-template --query 'length(LaunchTemplates)' --output text)"
+echo "Lab roles: $(aws iam list-roles --query "length(Roles[?starts_with(RoleName, 'w8lab-')])" --output text)"
+echo "Lab instance profiles: $(aws iam list-instance-profiles --query "length(InstanceProfiles[?starts_with(InstanceProfileName, 'w8lab-')])" --output text)"
+echo "Lab policies: $(aws iam list-policies --scope Local --query "length(Policies[?starts_with(PolicyName, 'w8lab-')])" --output text)"
+echo "Lab buckets: $(aws s3api list-buckets --query "length(Buckets[?starts_with(Name, 'w8lab-')])" --output text)"
+echo "Lab CLI profiles: $(aws configure list-profiles | grep -c '^w8lab$')"

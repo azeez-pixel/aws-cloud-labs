@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowPrincipalsInThisAccount",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::ACCOUNT_ID_HERE:root"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
