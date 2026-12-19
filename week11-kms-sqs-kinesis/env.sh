@@ -1,0 +1,16 @@
+export AWS_REGION=us-east-1
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_PAGER=""
+export LAB=$HOME/wk11-lab
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export KEY_ALIAS=alias/wk11-lab-key
+export KEY_ID=$(aws kms describe-key --key-id alias/wk11-lab-key --query KeyMetadata.KeyId --output text 2>/dev/null)
+export Q_URL=$(aws sqs get-queue-url --queue-name wk11-orders --query QueueUrl --output text 2>/dev/null)
+export DLQ_URL=$(aws sqs get-queue-url --queue-name wk11-orders-dlq --query QueueUrl --output text 2>/dev/null)
+export DLQ_ARN=arn:aws:sqs:us-east-1:$ACCOUNT_ID:wk11-orders-dlq
+export FIFO_URL=$(aws sqs get-queue-url --queue-name wk11-events.fifo --query QueueUrl --output text 2>/dev/null)
+export FAN_A_URL=$(aws sqs get-queue-url --queue-name wk11-fanout-a --query QueueUrl --output text 2>/dev/null)
+export FAN_B_URL=$(aws sqs get-queue-url --queue-name wk11-fanout-b --query QueueUrl --output text 2>/dev/null)
+export TOPIC_ARN=arn:aws:sns:us-east-1:$ACCOUNT_ID:wk11-orders-topic
+export EB_BUCKET=elasticbeanstalk-wk11-lab-$ACCOUNT_ID
+export EB_CNAME=$(aws elasticbeanstalk describe-environments --environment-names wk11-env --no-include-deleted --query 'Environments[0].CNAME' --output text 2>/dev/null)
